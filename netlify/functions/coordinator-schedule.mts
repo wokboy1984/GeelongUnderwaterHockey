@@ -89,7 +89,7 @@ function badRequest(message: string) {
 // validate/compute eligibility, in one place so POST handlers and the final
 // response build from the exact same snapshot.
 async function loadSnapshot(db: any, sessionId: number) {
-  const teamRows = await db.sql`select id, name from game_teams where session_id = ${sessionId} order by created_at asc`;
+  const teamRows = await db.sql`select id, name, is_development from game_teams where session_id = ${sessionId} order by created_at asc`;
   const assignmentRows = await db.sql`
     select ta.team_id, m.id, m.nickname, m.first_name, m.last_name, m.grade
     from team_assignments ta join members m on m.id = ta.member_id
@@ -99,6 +99,13 @@ async function loadSnapshot(db: any, sessionId: number) {
   assignmentRows.forEach((r: any) => {
     if (!teamPlayers[r.team_id]) teamPlayers[r.team_id] = [];
     teamPlayers[r.team_id].push({ id: r.id, firstName: r.first_name, lastName: r.last_name, displayName: adminName(r.nickname, r.first_name, r.last_name), grade: r.grade });
+  });
+
+  // Each player's team for the referee picker (11 Nov 2026, Liam): their
+  // main team, or their development team if that's all they're in.
+  const teamLabel: Record<string, string> = {};
+  teamRows.filter((t: any) => !t.is_development).concat(teamRows.filter((t: any) => t.is_development)).forEach((t: any) => {
+    (teamPlayers[t.id] || []).forEach((p) => { if (!teamLabel[p.id]) teamLabel[p.id] = t.name; });
   });
 
   const teams: Record<number, TeamInfo> = {};
@@ -182,7 +189,7 @@ async function loadSnapshot(db: any, sessionId: number) {
     refereedTonightCount[r.id] = (refereedTonightCount[r.id] || 0) + 1;
   });
 
-  return { teamRows, teams, teamMeta, confirmedIds, refereeEligibleIds, memberNames, rowRows, poolGamesByRow, refsByPoolGame, refereedTonightCount };
+  return { teamRows, teams, teamMeta, teamLabel, confirmedIds, refereeEligibleIds, memberNames, rowRows, poolGamesByRow, refsByPoolGame, refereedTonightCount };
 }
 
 // Builds the RowSnap[] the pure logic module needs (ids only) from the raw
@@ -297,6 +304,7 @@ async function buildResponse(db: any, sessionId: number, sessionDate: string) {
             displayName: m.displayName,
             isNew: m.isNew,
             refereedTonight: snap.refereedTonightCount[id] || 0,
+            team: snap.teamLabel[id] || null,
             seasonCount: seasonCounts[id] || 0,
           };
         });

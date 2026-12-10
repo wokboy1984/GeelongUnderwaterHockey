@@ -22,28 +22,30 @@ GUWH.club = {
   postalAddress: "PO Box 5006, Geelong North VIC 3215",
   // AUF Non-Paying Volunteer Membership sign-up (free; 11 Nov 2026, Liam).
   aufVolunteerUrl: "https://regoform.mygameday.app/#/lT2se0ofmQ4EJ6VxzX/zVueNpoaynIGxky4M3",
-  // Committee (11 Nov 2026, from the old club site's contact page), shown on
-  // the member Contacts page (js/pages/portal-contacts.js). Update after
-  // each AGM. email = that role's club address, never a personal one.
+  // Committee, shown on the member Contacts page (js/pages/portal-contacts.js).
+  // 2027 committee elected at the AGM on 9 Dec 2026 (updated 10 Dec 2026,
+  // Liam). Update after each AGM. email = that role's club address, never a
+  // personal one.
   committee: {
-    season: "2025–2026",
+    season: "2027",
     officeBearers: [
-      { role: "President", name: "Matthew Walters", email: "president@geelongunderwaterhockey.org.au" },
+      { role: "President", name: "Liam Cooke", email: "president@geelongunderwaterhockey.org.au" },
       { role: "Vice-President", name: "Charlie Di Iorio" },
-      { role: "Secretary", name: "Nicola Fraser", email: "secretary@geelongunderwaterhockey.org.au" },
+      { role: "Secretary", name: "Robert McKinlay", email: "secretary@geelongunderwaterhockey.org.au" },
       { role: "Treasurer", name: "Stuart McCallum" },
-      { role: "Vice-Treasurer", name: "Charlie Di Iorio" },
-      { role: "Supplier & Grants Liaison", name: "Gail Joordens" },
     ],
     general: [
-      { name: "Liam Cooke" },
-      { name: "Scott Powell" },
+      { role: "Welcoming, Social & Recruiting", name: "Alex Cheong" },
+      { role: "Supplier & Grants Liaison", name: "Nicola Fraser" },
+      { name: "Gail Joordens" },
       { name: "Kevin Chisholm" },
+      { name: "Daniel Hurst" },
+      { name: "Andrew Hunt" },
+      { name: "Matthew Walters" },
     ],
     exOfficio: [
-      { role: "Advisor Representing Club Youth", name: "Byron Fraser" },
+      { role: "Member Protection & Information Officer", name: "Allison Cooke", email: "mpio@geelongunderwaterhockey.org.au" },
       { role: "Chief Referee", name: "Kevin Chisholm", email: "chief.referee@geelongunderwaterhockey.org.au" },
-      { role: "Member Protection & Information Officer", name: "Matthew Walters", email: "mpio@geelongunderwaterhockey.org.au" },
     ],
   },
   founded: 1978,

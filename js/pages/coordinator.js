@@ -1313,7 +1313,7 @@ GUWH.Pages = GUWH.Pages || {};
                 h(
                   "option",
                   { key: p.id, value: p.id },
-                  GUWH.displayName(p) + (p.refereedTonight > 0 ? " (reffed once already tonight)" : "")
+                  GUWH.displayName(p) + (p.team ? " (" + p.team + ")" : "")
                 )
               )
             ),
