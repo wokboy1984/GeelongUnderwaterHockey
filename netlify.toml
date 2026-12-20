@@ -21,6 +21,21 @@
   to = "/index.html"
   status = 200
 
+# Email signature images (see email/README.md). Public, no login: email
+# programs load them anonymously. Real files are served before the "/*"
+# catch-all above because that rule has no "force" (!), so no extra
+# redirect is needed. Never rename or move these files: signatures link
+# to the exact addresses. One-day cache so a replaced banner shows soon.
+[[headers]]
+  for = "/email/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/email/*.png"
+  [headers.values]
+    Content-Type = "image/png"
+
 # The service worker must always be re-checked so app updates reach phones.
 [[headers]]
   for = "/sw.js"
