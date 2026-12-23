@@ -2,6 +2,21 @@
   publish = "."
   functions = "netlify/functions"
 
+# Club newsletter. The laminated QR sheet at the pool points at /newsletter,
+# so never change that address. Each month: add the new PDF to newsletters/
+# and point "to" at it. 302 (temporary) so phones don't remember an old
+# edition. Must stay above the "/*" catch-all: the first match wins.
+[[redirects]]
+  from = "/newsletter"
+  to = "/newsletters/guwh-newsletter-2027-01.pdf"
+  status = 302
+
+# Open to anyone with the link, but kept out of search engines.
+[[headers]]
+  for = "/newsletters/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
 # The app is a client-side router (no page-per-URL), so any direct hit or
 # refresh on a path other than "/" needs to fall back to index.html.
 # Netlify Functions (registered via their own `config.path`) are matched
